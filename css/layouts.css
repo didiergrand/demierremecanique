@@ -24,7 +24,6 @@
 .entry-title {
   max-width: 1400px;
   margin: 2rem auto;
-  text-align: center;
 }
 
 .entry-title a {
@@ -800,6 +799,7 @@ article {
   align-items: center;
   justify-content: center;
   width: 42px;
+  min-width: 42px;
   height: 42px;
   padding: 0;
   border: 1px solid var(--border-color);
