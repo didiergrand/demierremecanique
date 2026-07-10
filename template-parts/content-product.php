@@ -98,7 +98,7 @@
 	<?php endif; ?>
 
 	<div class="home-post__content">
-		<?php the_title( '<h3>', '</h3>' ); ?>
+		<?php demierre_mecanique_post_link_actions( is_singular( 'produits' ) ? 'h1' : 'h3' ); ?>
 
 		<div class="entry-summary">
 			<?php if ( $has_gallery ) : ?>
