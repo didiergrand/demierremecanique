@@ -112,6 +112,44 @@ if ( ! function_exists( 'demierre_mecanique_entry_footer' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'demierre_mecanique_post_link_actions' ) ) :
+	/**
+	 * Displays the post title link and a copy-link button.
+	 *
+	 * @param string $heading_tag HTML heading tag.
+	 */
+	function demierre_mecanique_post_link_actions( $heading_tag = 'h2' ) {
+		$allowed_heading_tags = array( 'h1', 'h2', 'h3', 'h4', 'p' );
+		$heading_tag          = in_array( $heading_tag, $allowed_heading_tags, true ) ? $heading_tag : 'h2';
+		$permalink            = get_permalink();
+		$title                = get_the_title();
+		$button_label         = __( 'Copier le lien de cet article', 'demierre-mecanique' );
+		$copied_label         = __( 'Lien copie', 'demierre-mecanique' );
+		?>
+		<div class="post-link-actions">
+			<<?php echo esc_attr( $heading_tag ); ?> class="entry-title post-link-actions__title">
+				<a href="<?php echo esc_url( $permalink ); ?>" rel="bookmark"><?php echo esc_html( $title ); ?></a>
+			</<?php echo esc_attr( $heading_tag ); ?>>
+			<button
+				type="button"
+				class="post-link-actions__copy"
+				data-copy-url="<?php echo esc_url( $permalink ); ?>"
+				data-copy-success="<?php echo esc_attr( $copied_label ); ?>"
+				aria-label="<?php echo esc_attr( $button_label ); ?>"
+				title="<?php echo esc_attr( $button_label ); ?>"
+			>
+				<span aria-hidden="true" class="post-link-actions__icon">
+					<svg viewBox="0 0 24 24" focusable="false">
+						<path d="M15 1H6a2 2 0 0 0-2 2v12h2V3h9V1zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H10V7h8v14z" />
+					</svg>
+				</span>
+				<span class="screen-reader-text"><?php echo esc_html( $button_label ); ?></span>
+			</button>
+		</div>
+		<?php
+	}
+endif;
+
 if ( ! function_exists( 'demierre_mecanique_post_thumbnail' ) ) :
 	/**
 	 * Displays an optional post thumbnail.

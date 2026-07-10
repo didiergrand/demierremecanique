@@ -27,6 +27,16 @@
   text-align: center;
 }
 
+.entry-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.entry-title a:hover,
+.entry-title a:focus-visible {
+  text-decoration: underline;
+}
+
 @media screen and (max-width: 767px) {
   #masthead {
     padding: 0 10px 10px 0;
@@ -773,6 +783,53 @@ article {
   padding: 20px;
 }
 
+.post-link-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.post-link-actions__title {
+  margin: 0;
+}
+
+.post-link-actions__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--background-color);
+  color: var(--foreground-color);
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.post-link-actions__copy:hover,
+.post-link-actions__copy:focus-visible,
+.post-link-actions__copy.is-copied {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+.post-link-actions__icon {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+}
+
+.post-link-actions__icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
 .produits-latest {
   margin: 28px 0;
 }
@@ -844,6 +901,15 @@ article {
 
   .home-post__thumbnail img {
     height: 180px;
+  }
+
+  .post-link-actions {
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .post-link-actions__title {
+    text-align: left;
   }
 }
 .entry-meta{

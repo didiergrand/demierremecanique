@@ -185,6 +185,7 @@ function demierre_mecanique_scripts() {
 
 	wp_enqueue_script( 'demierre-mecanique-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true );
 	wp_enqueue_script( 'demierre-mecanique-header-carousel', get_template_directory_uri() . '/js/header-carousel.js', array(), _S_VERSION, true );
+	wp_enqueue_script( 'demierre-mecanique-share-link', get_template_directory_uri() . '/js/share-link.js', array(), _S_VERSION, true );
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );

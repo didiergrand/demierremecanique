@@ -28,7 +28,7 @@ post_class( $classes );
 	<?php endif; ?>
 
 	<div class="home-post__content">
-		<?php the_title( '<h2>', '</h2>' ); ?>
+		<?php demierre_mecanique_post_link_actions(); ?>
 
 		<div class="entry-summary">
 			<?php the_content(); ?>
