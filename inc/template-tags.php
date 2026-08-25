@@ -112,6 +112,44 @@ if ( ! function_exists( 'demierre_mecanique_entry_footer' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'demierre_mecanique_get_post_cta' ) ) :
+	/**
+	 * Retrieves the "En savoir plus" button text/link for a post, checking
+	 * several possible meta key aliases.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return array{text: string, link: string}
+	 */
+	function demierre_mecanique_get_post_cta( $post_id ) {
+		$text_keys = array( 'button_text', 'bouton_texte', 'cta_text', 'lien_texte' );
+		$link_keys = array( 'button_link', 'bouton_lien', 'cta_link', 'lien_url' );
+
+		$button_text = '';
+		$button_link = '';
+
+		foreach ( $text_keys as $key ) {
+			$value = get_post_meta( $post_id, $key, true );
+			if ( ! empty( $value ) ) {
+				$button_text = $value;
+				break;
+			}
+		}
+
+		foreach ( $link_keys as $key ) {
+			$value = get_post_meta( $post_id, $key, true );
+			if ( ! empty( $value ) ) {
+				$button_link = $value;
+				break;
+			}
+		}
+
+		return array(
+			'text' => $button_text,
+			'link' => $button_link,
+		);
+	}
+endif;
+
 if ( ! function_exists( 'demierre_mecanique_post_link_actions' ) ) :
 	/**
 	 * Displays the post title link and a copy-link button.

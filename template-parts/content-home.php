@@ -33,5 +33,14 @@ post_class( $classes );
 		<div class="entry-summary">
 			<?php the_content(); ?>
 		</div>
+
+		<?php
+		$cta = demierre_mecanique_get_post_cta( get_the_ID() );
+		if ( ! empty( $cta['link'] ) ) :
+			?>
+			<a class="btn-default home-post__button" href="<?php echo esc_url( $cta['link'] ); ?>">
+				<?php echo esc_html( ! empty( $cta['text'] ) ? $cta['text'] : __( 'En savoir plus', 'demierre-mecanique' ) ); ?>
+			</a>
+		<?php endif; ?>
 	</div>
 </article>
