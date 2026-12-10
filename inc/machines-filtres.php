@@ -231,8 +231,14 @@ function demierre_mecanique_machines_filtres_shortcode() {
 				<article class="home-card home-card--left machines-card"
 					data-marque="<?php echo esc_attr( implode( ' ', $marque_slugs ) ); ?>"
 					data-type="<?php echo esc_attr( implode( ' ', $type_slugs ) ); ?>">
-					<a class="home-card-image machines-card__image" href="<?php echo esc_url( $card['link'] ); ?>" tabindex="-1" aria-hidden="true">
-						<?php echo $card['thumb']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<a class="home-card-image machines-card__image<?php echo $card['thumb'] ? '' : ' machines-card__image--empty'; ?>" href="<?php echo esc_url( $card['link'] ); ?>" tabindex="-1" aria-hidden="true">
+						<?php
+						if ( $card['thumb'] ) {
+							echo $card['thumb']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						} else {
+							echo '<span>' . esc_html__( 'Photo à venir', 'demierre-mecanique' ) . '</span>';
+						}
+						?>
 					</a>
 					<div class="home-card-content">
 						<?php if ( $meta ) : ?>
