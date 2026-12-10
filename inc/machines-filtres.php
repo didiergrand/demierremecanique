@@ -103,8 +103,9 @@ add_action( 'wp_enqueue_scripts', 'demierre_mecanique_machines_filtres_assets' )
  */
 function demierre_mecanique_extract_price( $content ) {
 	$text = html_entity_decode( wp_strip_all_tags( $content ), ENT_QUOTES, 'UTF-8' );
-	if ( preg_match( "/CHF\s*[0-9][0-9'’ .,]*(?:-|–)?/u", $text, $m ) ) {
-		return trim( $m[0] );
+	// Garde une unité éventuelle ("CHF 40 / jour") pour ne pas confondre location et vente.
+	if ( preg_match( "/CHF\s*[0-9][0-9'’ .,]*(?:-|–)?(?:\s*\/\s*\p{L}+)?/u", $text, $m ) ) {
+		return trim( preg_replace( '/\s+/u', ' ', $m[0] ) );
 	}
 	return '';
 }
