@@ -80,11 +80,18 @@
   display: none;
 }
 
-.machines-card__image {
+/* Images carrées, produit entier visible (pas de recadrage). */
+.machines-card .machines-card__image {
   display: block;
+  aspect-ratio: 1 / 1;
+  background-color: var(--background-color);
 }
 
-.machines-card__image--empty {
+.machines-card .machines-card__image img {
+  object-fit: contain;
+}
+
+.machines-card .machines-card__image--empty {
   display: flex;
   align-items: center;
   justify-content: center;
