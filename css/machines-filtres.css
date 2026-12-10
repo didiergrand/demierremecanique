@@ -1,0 +1,150 @@
+/* Machines espaces verts : filtres + grille
+--------------------------------------------- */
+.machines-filtres {
+  margin: 28px 0 40px;
+}
+
+.machines-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  background-color: var(--background-color);
+  border-radius: 8px;
+}
+
+.machines-filters__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+}
+
+.machines-filters__label {
+  flex: 0 0 140px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground-color);
+}
+
+.machines-filters__chips {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.machines-chip {
+  padding: 6px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.machines-chip:hover {
+  border-color: var(--primary-color);
+}
+
+.machines-chip:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 2px;
+}
+
+.machines-chip[aria-pressed="true"] {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--background-color);
+}
+
+.machines-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.machines-filters__count {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-color);
+  opacity: 0.75;
+}
+
+.machines-card[hidden] {
+  display: none;
+}
+
+.machines-card__image {
+  display: block;
+}
+
+.machines-card__meta {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--secondary-color);
+}
+
+.machines-card__price {
+  margin: 0;
+  font-weight: 600;
+  color: var(--foreground-color);
+}
+
+.machines-empty {
+  padding: 32px 20px;
+  text-align: center;
+  background-color: var(--background-color);
+  border-radius: 8px;
+}
+
+.machines-empty__reset {
+  display: block;
+  margin: 12px auto 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link-color);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 1024px) and (min-width: 901px) {
+  .machines-grid.home-cards-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .machines-filters {
+    padding: 16px;
+  }
+
+  .machines-filters__label {
+    flex-basis: 100%;
+  }
+
+  /* Puces sur une ligne qui défile horizontalement sur mobile. */
+  .machines-filters__chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -16px;
+    padding: 2px 16px 6px;
+    scrollbar-width: none;
+  }
+
+  .machines-filters__chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .machines-chip {
+    flex: 0 0 auto;
+  }
+}
